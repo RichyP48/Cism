@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home page</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.13.1/css/all.css" integrity="sha384-xxzQGERXS00kBmZW/6qxqJPyxW3UR0BPsL4c8ILaIWXva5kFi7TxkIIaMiKtqV1Q" crossorigin="anonymous">
+</head>
+<body>
+    <div class="container">
+        <div id="home" class="flex-column flex-center">
+            <h1>Are you Ready?</h1>
+            <div class="domain-setting">
+                <label>Select Domains:</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" value="governance" checked> Governance (D1)</label>
+                    <label><input type="checkbox" value="risk" checked> Risk Management (D2)</label>
+                    <label><input type="checkbox" value="development" checked> Development & Implementation (D3)</label>
+                    <label><input type="checkbox" value="incident" checked> Incident Management (D4)</label>
+                    <label><input type="checkbox" value="response"> Response & Recovery (D5)</label>
+                </div>
+            </div>
+            <div class="question-setting">
+                <label for="questionCount">Number of Questions:</label>
+                <select id="questionCount">
+                    <option value="25">25 questions</option>
+                    <option value="50">50 questions</option>
+                    <option value="75" selected>75 questions</option>
+                    <option value="100">100 questions</option>
+                    <option value="150">150 questions</option>
+                </select>
+            </div>
+            <div class="time-setting">
+                <label for="timeSelect">Quiz Duration:</label>
+                <select id="timeSelect">
+                    <option value="30">30 minutes</option>
+                    <option value="60">60 minutes</option>
+                    <option value="90" selected>90 minutes</option>
+                    <option value="120">120 minutes</option>
+                    <option value="180">180 minutes</option>
+                    <option value="0">No time limit</option>
+                </select>
+            </div>
+            <a href="#" id="playBtn" class="btn">Play</a>
+            <a href="highscores.html" id="highscore-btn" class="btn">High Scores <i class="fas fa-crown"></i></a>
+        </div>
+    </div>
+    <script>
+        document.getElementById('playBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const selectedDomains = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+            if (selectedDomains.length === 0) {
+                alert('Please select at least one domain.');
+                return;
+            }
+            
+            const selectedTime = document.getElementById('timeSelect').value;
+            const questionCount = document.getElementById('questionCount').value;
+            
+            localStorage.setItem('quizDuration', selectedTime);
+            localStorage.setItem('selectedDomains', JSON.stringify(selectedDomains));
+            localStorage.setItem('questionCount', questionCount);
+            window.location.href = 'game.html';
+        });
+    </script>
+</body>
+</html>
